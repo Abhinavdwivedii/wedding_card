@@ -619,7 +619,10 @@
       justify-content: center;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
+      touch-action: pan-y;
+    }
+    .scratch-wrap.revealed {
+      touch-action: auto;
     }
 
     .scratch-under {
@@ -666,12 +669,13 @@
       height: 100%;
       z-index: 3;
       cursor: pointer;
-      touch-action: none;
+      touch-action: pan-y;
       transition: opacity 0.65s ease;
     }
     #scratch-canvas.revealed {
       opacity: 0;
       pointer-events: none;
+      touch-action: auto;
     }
 
     .btn-ghost-pill {
@@ -1400,10 +1404,6 @@
               555, Hind Nagar, Near CMS,<br />
               Kanpur Road, Lucknow.
             </p>
-            <a class="btn-ghost-pill font-sans" target="_blank" rel="noopener"
-               href="https://www.google.com/maps/search/?api=1&query=Jalsaa+Lawn+555+Hind+Nagar+Near+CMS+Kanpur+Road+Lucknow">
-              View on Map
-            </a>
           </article>
 
           <!-- Vidaai -->
@@ -1649,6 +1649,7 @@
       /* ----------------------------------------------------------
          5. INTERACTIVE 2x RETINA HEART SCRATCH-OFF CANVAS
          ---------------------------------------------------------- */
+      const scratchWrap = document.getElementById('scratch-wrap');
       const sCanvas = document.getElementById('scratch-canvas');
       const sCtx = sCanvas.getContext('2d', { willReadFrequently: true });
       const btnRevealDate = document.getElementById('btn-reveal-date');
@@ -1769,6 +1770,7 @@
         if (scratched) return;
         scratched = true;
         sCanvas.classList.add('revealed');
+        if (scratchWrap) scratchWrap.classList.add('revealed');
         btnRevealDate.style.display = 'none';
       }
 
@@ -1776,7 +1778,6 @@
         if (scratched) return;
         isScratching = true;
         lastPt = null;
-        sCanvas.setPointerCapture(e.pointerId);
         scratchTo(e.clientX, e.clientY);
       });
       sCanvas.addEventListener('pointermove', (e) => {
