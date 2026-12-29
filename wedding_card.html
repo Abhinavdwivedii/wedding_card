@@ -12,10 +12,10 @@
   <meta property="og:image" content="https://placehold.co/1200x630/C85A17/FDF6EC?text=Prashant+%26+Akshita+Wedding" />
   <meta name="theme-color" content="#C85A17" />
 
-  <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond, Montserrat, Noto Serif Devanagari -->
+  <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond, Montserrat, Noto Serif Devanagari, Hind, Yatra One -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Hind:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&family=Yatra+One&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -91,7 +91,7 @@
     .font-display { font-family: 'Cinzel', Georgia, serif; }
     .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
     .font-sans { font-family: 'Montserrat', sans-serif; }
-    .font-devanagari { font-family: 'Noto Serif Devanagari', serif; }
+    .font-devanagari { font-family: 'Hind', 'Noto Serif Devanagari', sans-serif; }
 
     /* ============================================================
        MAIN SCROLLABLE INVITATION
@@ -927,12 +927,97 @@
       display: flex;
       gap: 8px;
     }
+
+    /* ============================================================
+       13. BILINGUAL LANGUAGE TOGGLE & HINDI TYPOGRAPHY
+       ============================================================ */
+    #btn-lang-toggle {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      right: 14px;
+      z-index: 120;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 160, 89, 0.9);
+      background: rgba(253, 246, 236, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--orange-deep);
+      font-family: 'Hind', 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(62, 42, 30, 0.22);
+      transition: all 0.25s ease;
+    }
+    #btn-lang-toggle:hover {
+      background: var(--orange-deep);
+      border-color: var(--orange-deep);
+      color: #FFFFFF;
+    }
+
+    body.lang-hi .font-royal,
+    body.lang-hi .font-display {
+      font-family: 'Yatra One', 'Hind', serif;
+      letter-spacing: 0.02em !important;
+      font-weight: 400;
+    }
+    body.lang-hi .font-serif,
+    body.lang-hi .font-sans {
+      font-family: 'Hind', 'Montserrat', sans-serif;
+      letter-spacing: 0.01em !important;
+    }
+    body.lang-hi .hero-names {
+      font-size: clamp(1.9rem, 8vw, 2.5rem);
+      line-height: 1.25;
+    }
+    body.lang-hi .hero-names .amp {
+      font-style: normal;
+      font-size: clamp(1.1rem, 4.4vw, 1.35rem);
+    }
+    body.lang-hi .formal-names h2 {
+      font-size: clamp(1.45rem, 6.2vw, 1.8rem);
+      line-height: 1.4;
+    }
+    body.lang-hi .formal-names .formal-amp {
+      font-style: normal;
+      font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+    }
+    body.lang-hi .section-heading-sub,
+    body.lang-hi .hero-kicker,
+    body.lang-hi .hero-date-line,
+    body.lang-hi .tap-label,
+    body.lang-hi .featured-badge,
+    body.lang-hi .cd-label,
+    body.lang-hi .btn-ghost-pill,
+    body.lang-hi .float-pill,
+    body.lang-hi #btn-skip-intro,
+    body.lang-hi .scroll-cue {
+      text-transform: none;
+    }
+    body.lang-hi .event-date {
+      text-transform: none;
+      font-size: 0.92rem;
+    }
+    body.lang-hi .scratch-date-content .day-name {
+      font-size: 0.85rem;
+    }
+    body.lang-hi .scratch-date-content .month-yr {
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
   <main id="app-shell">
     <div class="paper-texture"></div>
     <canvas id="ambient-canvas"></canvas>
+
+    <!-- Floating Bilingual Toggle (Always accessible on cover & invitation) -->
+    <button id="btn-lang-toggle" type="button" aria-label="Switch Language to Hindi">हिंदी</button>
 
     <!-- ==========================================================
          1. INTERACTIVE EMBOSSED GATEFOLD COVER
@@ -988,11 +1073,11 @@
         </svg>
         <div class="plaque-text">
           <span class="initials font-royal">P &amp; A</span>
-          <span class="tap-label font-sans">Tap to Open</span>
+          <span class="tap-label font-sans" data-i18n="tapToOpen">Tap to Open</span>
         </div>
       </button>
 
-      <button id="btn-skip-intro" type="button" class="font-sans">Skip Intro</button>
+      <button id="btn-skip-intro" type="button" class="font-sans" data-i18n="skipIntro">Skip Intro</button>
     </div>
 
     <!-- ==========================================================
@@ -1065,13 +1150,13 @@
               <path d="M40 31V36" stroke="#E88D67" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
 
-            <p class="hero-kicker font-serif">Together with their families</p>
+            <p class="hero-kicker font-serif" data-i18n="heroKicker">Together with their families</p>
             <h1 class="hero-names font-royal">
-              Prashant
-              <span class="amp">&amp;</span>
-              Akshita
+              <span data-i18n="groomFirst">Prashant</span>
+              <span class="amp" data-i18n="amp">&amp;</span>
+              <span data-i18n="brideFirst">Akshita</span>
             </h1>
-            <p class="hero-date-line font-sans">04 February 2027 &bull; Lucknow</p>
+            <p class="hero-date-line font-sans" data-i18n="heroDateLine">04 February 2027 &bull; Lucknow</p>
           </div>
 
           <!-- Artistic Radha-Krishna SVG Illustration on Blooming Lotus Pedestal -->
@@ -1221,7 +1306,7 @@
         </div>
 
         <div class="scroll-cue font-sans">
-          <span>Scroll</span>
+          <span data-i18n="scrollCue">Scroll</span>
           <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
             <path d="M1 1L5 5L9 1" stroke="#A8430F" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
@@ -1277,18 +1362,18 @@
             </svg>
           </div>
 
-          <p class="mantra-text font-devanagari">॥ Shri Ganeshaya Namah ॥</p>
-          <p class="formal-body font-serif">
+          <p class="mantra-text font-devanagari" data-i18n="mantra">॥ Shri Ganeshaya Namah ॥</p>
+          <p class="formal-body font-serif" data-i18n="formalBody">
             Request the honour of your gracious presence at the wedding celebration of
           </p>
 
           <div class="formal-names">
-            <h2 class="font-royal">Prashant Tripathi</h2>
-            <span class="formal-amp">&amp;</span>
-            <h2 class="font-royal">Akshita Dwivedi</h2>
+            <h2 class="font-royal" data-i18n="groomFull">Prashant Tripathi</h2>
+            <span class="formal-amp" data-i18n="amp">&amp;</span>
+            <h2 class="font-royal" data-i18n="brideFull">Akshita Dwivedi</h2>
           </div>
 
-          <p class="blessing-line font-serif">
+          <p class="blessing-line font-serif" data-i18n="blessingLine">
             With the blessings of the Almighty and our beloved families
           </p>
         </div>
@@ -1307,8 +1392,8 @@
           <span class="floral-divider-line"></span>
         </div>
         <div class="reveal">
-          <p class="section-heading-sub font-sans">Save The Date</p>
-          <h2 class="section-heading-display font-display">Scratch to Reveal</h2>
+          <p class="section-heading-sub font-sans" data-i18n="saveDateSub">Save The Date</p>
+          <h2 class="section-heading-display font-display" data-i18n="saveDateTitle">Scratch to Reveal</h2>
 
           <div class="scratch-wrap" id="scratch-wrap">
             <div class="scratch-under">
@@ -1319,16 +1404,16 @@
                       fill="none" stroke="#E07A2E" stroke-width="1" stroke-dasharray="4 4"/>
               </svg>
               <div class="scratch-date-content">
-                <span class="day-name font-sans">THURSDAY</span>
-                <div class="day-num font-serif">04</div>
-                <span class="month-yr font-sans">FEBRUARY 2027</span>
+                <span class="day-name font-sans" data-i18n="dayThursday">THURSDAY</span>
+                <div class="day-num font-serif" data-i18n="dayNum">04</div>
+                <span class="month-yr font-sans" data-i18n="monthYear">FEBRUARY 2027</span>
               </div>
             </div>
 
             <canvas id="scratch-canvas" aria-label="Scratch off to reveal the wedding date"></canvas>
           </div>
 
-          <button id="btn-reveal-date" class="btn-ghost-pill font-sans" type="button">Tap to reveal</button>
+          <button id="btn-reveal-date" class="btn-ghost-pill font-sans" type="button" data-i18n="tapToReveal">Tap to reveal</button>
         </div>
       </section>
 
@@ -1347,8 +1432,8 @@
           <circle cx="52" cy="40" r="9" fill="#E86A17"/><circle cx="34" cy="54" r="8" fill="#E55D75"/>
         </svg>
         <div class="reveal">
-          <p class="section-heading-sub font-sans">Join Us For</p>
-          <h2 class="section-heading-display font-display">The Celebrations</h2>
+          <p class="section-heading-sub font-sans" data-i18n="joinUsFor">Join Us For</p>
+          <h2 class="section-heading-display font-display" data-i18n="theCelebrations">The Celebrations</h2>
         </div>
 
         <div class="events-stack">
@@ -1369,14 +1454,14 @@
                 <circle cx="76" cy="96" r="6" fill="#E07A2E"/>
               </svg>
             </div>
-            <h3 class="event-title font-display">Matri Pujan</h3>
-            <p class="event-date font-sans">Wednesday, 03 February 2027</p>
-            <p class="event-meta font-sans">Sacred morning blessings &amp; family rituals</p>
+            <h3 class="event-title font-display" data-i18n="matriPujanTitle">Matri Pujan</h3>
+            <p class="event-date font-sans" data-i18n="matriPujanDate">Wednesday, 03 February 2027</p>
+            <p class="event-meta font-sans" data-i18n="matriPujanDesc">Sacred morning blessings &amp; family rituals</p>
           </article>
 
           <!-- Shubh Vivah -->
           <article class="event-card featured reveal">
-            <span class="featured-badge font-sans">Main Wedding Ceremony</span>
+            <span class="featured-badge font-sans" data-i18n="mainWeddingBadge">Main Wedding Ceremony</span>
             <div class="event-illus">
               <svg viewBox="0 0 120 120" width="112" height="112" fill="none">
                 <circle cx="60" cy="60" r="52" fill="#FBE5D8"/>
@@ -1391,18 +1476,18 @@
                 <rect x="18" y="96" width="84" height="5" rx="2.5" fill="#C5A059"/>
               </svg>
             </div>
-            <h3 class="event-title font-display">Shubh Vivah</h3>
-            <p class="event-date font-sans">Thursday, 04 February 2027</p>
+            <h3 class="event-title font-display" data-i18n="shubhVivahTitle">Shubh Vivah</h3>
+            <p class="event-date font-sans" data-i18n="shubhVivahDate">Thursday, 04 February 2027</p>
             <p class="event-meta font-sans">
               <span style="display:inline-flex;align-items:center;gap:4px;color:var(--orange-deep);font-weight:600;">
                 <svg width="13" height="15" viewBox="0 0 24 28" fill="none" aria-hidden="true">
                   <path d="M12 1C6.48 1 2 5.38 2 10.78C2 18.08 12 27 12 27C12 27 22 18.08 22 10.78C22 5.38 17.52 1 12 1Z" fill="#C85A17"/>
                   <circle cx="12" cy="10.8" r="3.6" fill="#FDF6EC"/>
                 </svg>
-                Jalsaa Lawn
+                <span data-i18n="venueName">Jalsaa Lawn</span>
               </span><br />
-              555, Hind Nagar, Near CMS,<br />
-              Kanpur Road, Lucknow.
+              <span data-i18n="venueAddr1">555, Hind Nagar, Near CMS,</span><br />
+              <span data-i18n="venueAddr2">Kanpur Road, Lucknow.</span>
             </p>
           </article>
 
@@ -1418,9 +1503,9 @@
                 <path d="M42 96 C48 88, 56 88, 60 94 C64 88, 72 88, 78 96 C70 100, 50 100, 42 96 Z" fill="#E88D67"/>
               </svg>
             </div>
-            <h3 class="event-title font-display">Vidaai</h3>
-            <p class="event-date font-sans">Friday, 05 February 2027</p>
-            <p class="event-meta font-sans">Sending off the couple with blessings</p>
+            <h3 class="event-title font-display" data-i18n="vidaaiTitle">Vidaai</h3>
+            <p class="event-date font-sans" data-i18n="vidaaiDate">Friday, 05 February 2027</p>
+            <p class="event-meta font-sans" data-i18n="vidaaiDesc">Sending off the couple with blessings</p>
           </article>
         </div>
       </section>
@@ -1442,27 +1527,25 @@
             <path d="M32 17 C18 8, 8 18, 4 22 C14 24, 24 22, 32 17 Z" fill="#C85A17"/>
             <path d="M32 17 C46 8, 56 18, 60 22 C50 24, 40 22, 32 17 Z" fill="#C85A17"/>
             <circle cx="32" cy="17" r="9.5" fill="#E88D67"/>
-            <circle cx="32" cy="17" r="4.8" fill="#E8C87A"/>
-          </svg>
-          <p class="section-heading-sub font-sans">Counting Down To</p>
-          <h2 class="section-heading-display font-display">Our Forever</h2>
+          <p class="section-heading-sub font-sans" data-i18n="countdownSub">Counting Down To</p>
+          <h2 class="section-heading-display font-display" data-i18n="countdownTitle">Our Forever</h2>
 
           <div class="countdown-grid">
             <div class="cd-arch">
               <span id="cd-days" class="cd-num font-serif">00</span>
-              <span class="cd-label font-sans">Days</span>
+              <span class="cd-label font-sans" data-i18n="cdDays">Days</span>
             </div>
             <div class="cd-arch">
               <span id="cd-hours" class="cd-num font-serif">00</span>
-              <span class="cd-label font-sans">Hours</span>
+              <span class="cd-label font-sans" data-i18n="cdHours">Hours</span>
             </div>
             <div class="cd-arch">
               <span id="cd-mins" class="cd-num font-serif">00</span>
-              <span class="cd-label font-sans">Mins</span>
+              <span class="cd-label font-sans" data-i18n="cdMins">Mins</span>
             </div>
             <div class="cd-arch">
               <span id="cd-secs" class="cd-num font-serif">00</span>
-              <span class="cd-label font-sans">Secs</span>
+              <span class="cd-label font-sans" data-i18n="cdSecs">Secs</span>
             </div>
           </div>
         </div>
@@ -1472,13 +1555,15 @@
       <section class="section-block" id="venue">
         <div class="reveal">
           <div class="info-card">
-            <p class="section-heading-sub font-sans" style="margin-bottom:8px;">Wedding Venue</p>
-            <h3 class="font-serif" style="font-size:1.55rem; color:var(--orange-deep); font-weight:600; margin-bottom:4px;">Jalsaa Lawn</h3>
+            <p class="section-heading-sub font-sans" style="margin-bottom:8px;" data-i18n="weddingVenueLabel">Wedding Venue</p>
+            <h3 class="font-serif" style="font-size:1.55rem; color:var(--orange-deep); font-weight:600; margin-bottom:4px;" data-i18n="venueName">Jalsaa Lawn</h3>
             <p class="font-sans" style="font-size:0.82rem; color:var(--ink-soft); line-height:1.6; margin-bottom:14px;">
-              555, Hind Nagar, Near CMS,<br />Kanpur Road, Lucknow.
+              <span data-i18n="venueAddr1">555, Hind Nagar, Near CMS,</span><br />
+              <span data-i18n="venueAddr2">Kanpur Road, Lucknow.</span>
             </p>
             <a class="btn-ghost-pill font-sans" target="_blank" rel="noopener"
-               href="https://www.google.com/maps/search/?api=1&query=Jalsaa+Lawn+555+Hind+Nagar+Near+CMS+Kanpur+Road+Lucknow">
+               href="https://www.google.com/maps/search/?api=1&query=Jalsaa+Lawn+555+Hind+Nagar+Near+CMS+Kanpur+Road+Lucknow"
+               data-i18n="viewOnMap">
               View on Map
             </a>
           </div>
@@ -1500,12 +1585,12 @@
           <circle cx="52" cy="40" r="9" fill="#C23B6E"/><circle cx="34" cy="54" r="8" fill="#E55D75"/>
         </svg>
         <div class="reveal">
-          <p class="section-heading-sub font-sans">Cordially Invited &amp; Contact</p>
-          <h2 class="section-heading-display font-display">With Warm Regards</h2>
+          <p class="section-heading-sub font-sans" data-i18n="contactSub">Cordially Invited &amp; Contact</p>
+          <h2 class="section-heading-display font-display" data-i18n="contactTitle">With Warm Regards</h2>
 
           <div class="info-card" style="margin-top: 12px;">
-            <p class="section-heading-sub font-sans" style="margin-bottom:6px;">Host &amp; Enquiries</p>
-            <h3 class="font-serif" style="font-size:1.45rem; color:var(--orange-deep); font-weight:600; margin-bottom:8px;">Mrs. Sandhya Dwivedi</h3>
+            <p class="section-heading-sub font-sans" style="margin-bottom:6px;" data-i18n="hostEnquiries">Host &amp; Enquiries</p>
+            <h3 class="font-serif" style="font-size:1.45rem; color:var(--orange-deep); font-weight:600; margin-bottom:8px;" data-i18n="hostName">Mrs. Sandhya Dwivedi</h3>
 
             <div class="contact-item">
               <a class="contact-num font-sans" href="tel:+919415351718">9415351718</a>
@@ -1528,8 +1613,8 @@
 
       <!-- 11. CLOSING FOOTER -->
       <footer class="footer-close reveal">
-        <p class="font-display" style="font-size:clamp(1.75rem, 7.6vw, 2.15rem); font-weight:600; letter-spacing:0.06em; color:var(--orange-mid); margin-bottom:6px;">Thank You</p>
-        <p class="font-serif" style="font-size:1.05rem; color:var(--orange-deep);">
+        <p class="font-display" style="font-size:clamp(1.75rem, 7.6vw, 2.15rem); font-weight:600; letter-spacing:0.06em; color:var(--orange-mid); margin-bottom:6px;" data-i18n="thankYou">Thank You</p>
+        <p class="font-serif" style="font-size:1.05rem; color:var(--orange-deep);" data-i18n="footerNote">
           With Love &amp; Gratitude &mdash; for your love and blessings.
         </p>
       </footer>
@@ -1540,8 +1625,8 @@
          ========================================================== -->
     <div id="floating-bar" class="floating-bar">
       <div class="float-group">
-        <button id="btn-autoscroll" type="button" class="float-pill font-sans">Auto-Scroll</button>
-        <button id="btn-replay" type="button" class="float-pill font-sans">Replay</button>
+        <button id="btn-autoscroll" type="button" class="float-pill font-sans" data-i18n="autoScroll">Auto-Scroll</button>
+        <button id="btn-replay" type="button" class="float-pill font-sans" data-i18n="replay">Replay</button>
       </div>
       <button id="btn-music" type="button" class="float-circle" aria-label="Toggle Background Music" title="Play Indian Wedding BGM">
         <svg id="music-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1562,6 +1647,125 @@
 
   <script>
     (function () {
+      /* ----------------------------------------------------------
+         13. BILINGUAL ENGLISH / HINDI I18N ENGINE (INITIALIZED FIRST)
+         ---------------------------------------------------------- */
+      const I18N = {
+        en: {
+          pageTitle: 'Prashant & Akshita | Royal Wedding Invitation',
+          tapToOpen: 'Tap to Open',
+          skipIntro: 'Skip Intro',
+          heroKicker: 'Together with their families',
+          groomFirst: 'Prashant',
+          amp: '&',
+          brideFirst: 'Akshita',
+          heroDateLine: '04 February 2027 • Lucknow',
+          scrollCue: 'Scroll',
+          mantra: '॥ Shri Ganeshaya Namah ॥',
+          formalBody: 'Request the honour of your gracious presence at the wedding celebration of',
+          groomFull: 'Prashant Tripathi',
+          brideFull: 'Akshita Dwivedi',
+          blessingLine: 'With the blessings of the Almighty and our beloved families',
+          saveDateSub: 'Save The Date',
+          saveDateTitle: 'Scratch to Reveal',
+          dayThursday: 'THURSDAY',
+          dayNum: '04',
+          monthYear: 'FEBRUARY 2027',
+          scratchHere: 'SCRATCH HERE',
+          withLove: 'with love',
+          tapToReveal: 'Tap to reveal',
+          joinUsFor: 'Join Us For',
+          theCelebrations: 'The Celebrations',
+          matriPujanTitle: 'Matri Pujan',
+          matriPujanDate: 'Wednesday, 03 February 2027',
+          matriPujanDesc: 'Sacred morning blessings & family rituals',
+          mainWeddingBadge: 'Main Wedding Ceremony',
+          shubhVivahTitle: 'Shubh Vivah',
+          shubhVivahDate: 'Thursday, 04 February 2027',
+          vidaaiTitle: 'Vidaai',
+          vidaaiDate: 'Friday, 05 February 2027',
+          vidaaiDesc: 'Sending off the couple with blessings',
+          countdownSub: 'Counting Down To',
+          countdownTitle: 'Our Forever',
+          cdDays: 'Days',
+          cdHours: 'Hours',
+          cdMins: 'Mins',
+          cdSecs: 'Secs',
+          weddingVenueLabel: 'Wedding Venue',
+          venueName: 'Jalsaa Lawn',
+          venueAddr1: '555, Hind Nagar, Near CMS,',
+          venueAddr2: 'Kanpur Road, Lucknow.',
+          viewOnMap: 'View on Map',
+          contactSub: 'Cordially Invited & Contact',
+          contactTitle: 'With Warm Regards',
+          hostEnquiries: 'Host & Enquiries',
+          hostName: 'Mrs. Sandhya Dwivedi',
+          thankYou: 'Thank You',
+          footerNote: 'With Love & Gratitude — for your love and blessings.',
+          autoScroll: 'Auto-Scroll',
+          pause: 'Pause',
+          replay: 'Replay'
+        },
+        hi: {
+          pageTitle: 'प्रशांत एवं अक्षिता | शाही विवाह निमंत्रण',
+          tapToOpen: 'खोलने के लिए टैप करें',
+          skipIntro: 'प्रस्तावना छोड़ें',
+          heroKicker: 'अपने परिवारों के स्नेह सहित',
+          groomFirst: 'प्रशांत',
+          amp: 'एवं',
+          brideFirst: 'अक्षिता',
+          heroDateLine: '04 फरवरी 2027 • लखनऊ',
+          scrollCue: 'नीचे स्क्रॉल करें',
+          mantra: '॥ श्री गणेशाय नमः ॥',
+          formalBody: 'आपकी गरिमामयी उपस्थिति एवं आशीर्वाद हेतु सादर आमंत्रण',
+          groomFull: 'प्रशांत त्रिपाठी',
+          brideFull: 'अक्षिता द्विवेदी',
+          blessingLine: 'ईश्वर की असीम कृपा एवं प्रिय परिजनों के आशीर्वाद से',
+          saveDateSub: 'तिथि सुरक्षित रखें',
+          saveDateTitle: 'तिथि जानने के लिए स्क्रैच करें',
+          dayThursday: 'गुरुवार',
+          dayNum: '04',
+          monthYear: 'फरवरी 2027',
+          scratchHere: 'यहाँ स्क्रैच करें',
+          withLove: 'सस्नेह',
+          tapToReveal: 'देखने के लिए टैप करें',
+          joinUsFor: 'सादर आमंत्रित हैं',
+          theCelebrations: 'शुभ कार्यक्रम',
+          matriPujanTitle: 'मातृ पूजन',
+          matriPujanDate: 'बुधवार, 03 फरवरी 2027',
+          matriPujanDesc: 'प्रातःकालीन शुभ आशीर्वाद एवं पारिवारिक अनुष्ठान',
+          mainWeddingBadge: 'मुख्य विवाह समारोह',
+          shubhVivahTitle: 'शुभ विवाह',
+          shubhVivahDate: 'गुरुवार, 04 फरवरी 2027',
+          vidaaiTitle: 'विदाई',
+          vidaaiDate: 'शुक्रवार, 05 फरवरी 2027',
+          vidaaiDesc: 'वर-वधू को स्नेह एवं आशीर्वाद सहित विदाई',
+          countdownSub: 'प्रतीक्षा की पावन घड़ी',
+          countdownTitle: 'शुभ विवाह मुहूर्त',
+          cdDays: 'दिन',
+          cdHours: 'घंटे',
+          cdMins: 'मिनट',
+          cdSecs: 'सेकंड',
+          weddingVenueLabel: 'विवाह स्थल',
+          venueName: 'जलसा लॉन',
+          venueAddr1: '555, हिंद नगर, सीएमएस के पास,',
+          venueAddr2: 'कानपुर रोड, लखनऊ।',
+          viewOnMap: 'मैप पर देखें',
+          contactSub: 'दर्शनाभिलाषी एवं संपर्क',
+          contactTitle: 'सस्नेह निमंत्रण',
+          hostEnquiries: 'आयोजक एवं संपर्क',
+          hostName: 'श्रीमती संध्या द्विवेदी',
+          thankYou: 'धन्यवाद',
+          footerNote: 'आपके स्नेह एवं आशीर्वाद हेतु हृदय से आभार।',
+          autoScroll: 'ऑटो-स्क्रॉल',
+          pause: 'रोकें',
+          replay: 'पुनः देखें'
+        }
+      };
+
+      const btnLangToggle = document.getElementById('btn-lang-toggle');
+      let currentLang = 'en';
+
       const gatefold = document.getElementById('gatefold-overlay');
       const openPlaque = document.getElementById('open-plaque');
       const skipIntro = document.getElementById('btn-skip-intro');
@@ -1620,7 +1824,7 @@
 
       function stopAutoScroll() {
         autoScrolling = false;
-        btnAutoScroll.textContent = 'Auto-Scroll';
+        btnAutoScroll.textContent = I18N[currentLang].autoScroll;
         if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
       }
 
@@ -1628,7 +1832,7 @@
         if (autoScrolling) stopAutoScroll();
         else {
           autoScrolling = true;
-          btnAutoScroll.textContent = 'Pause';
+          btnAutoScroll.textContent = I18N[currentLang].pause;
           stepScroll();
         }
       });
@@ -1711,12 +1915,16 @@
         sCtx.textAlign = 'center';
         sCtx.textBaseline = 'middle';
         sCtx.fillStyle = '#FDF6EC';
-        sCtx.font = '600 13px Montserrat, sans-serif';
-        sCtx.fillText('SCRATCH HERE', 142, 120);
+        sCtx.font = currentLang === 'hi'
+          ? '600 15px "Hind", sans-serif'
+          : '600 13px Montserrat, sans-serif';
+        sCtx.fillText(I18N[currentLang].scratchHere, 142, 120);
 
         sCtx.fillStyle = '#E8C87A';
-        sCtx.font = 'italic 600 22px "Cormorant Garamond", serif';
-        sCtx.fillText('with love', 142, 148);
+        sCtx.font = currentLang === 'hi'
+          ? '500 20px "Yatra One", serif'
+          : 'italic 600 22px "Cormorant Garamond", serif';
+        sCtx.fillText(I18N[currentLang].withLove, 142, 148);
 
         sCtx.restore();
       }
@@ -2198,6 +2406,43 @@
       }
 
       btnMusic.addEventListener('click', toggleMusic);
+
+      /* ----------------------------------------------------------
+         13. LANGUAGE TOGGLE HANDLER
+         ---------------------------------------------------------- */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.body.classList.toggle('lang-hi', lang === 'hi');
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Keep Auto-Scroll / Pause button accurate if currently scrolling
+        btnAutoScroll.textContent = autoScrolling ? dict.pause : dict.autoScroll;
+
+        // Toggle button displays the opposite language
+        btnLangToggle.textContent = lang === 'en' ? 'हिंदी' : 'English';
+        btnLangToggle.setAttribute(
+          'aria-label',
+          lang === 'en' ? 'Switch Language to Hindi' : 'Switch Language to English'
+        );
+
+        // Redraw scratch-off foil only if the date has not been revealed yet
+        if (!scratched) {
+          drawScratchFoil();
+        }
+      }
+
+      btnLangToggle.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+      });
     })();
   </script>
 </body>
